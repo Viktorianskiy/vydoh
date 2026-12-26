@@ -4,11 +4,11 @@
 </style>
 <main><figure><img id="screen" src="HUD-0.png" alt="Пример экрана «Выдох»"><figcaption id="caption">Демо · тестовые значения</figcaption></figure>
 <aside><a href="index.html">← Выдох</a><h1>HUD для<br>Smart Band 11</h1>
-<div id="choices"></div><p id="info"></p><button id="mode"></button><a id="save" class="cta" download>Скачать PNG</a>
+<a class="cta" href="Vydoh-Pulse.face" download>Скачать Pulse · .face</a><p>На браслете Pulse считает свой индекс по пульсу. Синхронизации с APK нет. Версия для тестирования.</p><a href="https://github.com/Viktorianskiy/vydoh/blob/main/Pulse.md">Установка и калибровка</a><div id="choices"></div><p id="info"></p><button id="mode"></button><a id="save" class="cta" download>Скачать PNG</a>
 <details><summary>Как поставить фон на браслет</summary><p>Сохрани PNG. В Mi Fitness открой «Устройство» → управление циферблатами → «Все» → пользовательские. Выбери фотоциферблат с часами сверху, добавь картинку и синхронизируй.</p></details></aside></main>
 <script>
 let bg=false,n=0;const el=id=>document.getElementById(id);
 function render(){el('choices').replaceChildren();(bg?['Лайм','Сирень','Коралл']:['Спокойно','Повышено','Пауза']).forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',i===n);b.onclick=()=>{n=i;render()};el('choices').append(b)});
-el('screen').src=(bg?'Band-':'HUD-')+n+'.png';el('caption').textContent=bg?'Фон · 212 × 520':'Демо · тестовые значения';el('info').textContent=bg?'Время добавит сам браслет. Фон статичный, без показаний датчика.':'Живой экран доступен на телефоне. Кнопка «Сводка» отправляет разовое уведомление с показателями через Mi Fitness, если настроена пересылка.';el('mode').textContent=bg?'К демо':'Выбрать фон';el('save').style.display=bg?'inline-block':'none';el('save').href='Band-'+n+'.png'}
+el('screen').src=(bg?'Band-':'HUD-')+n+'.png';el('caption').textContent=bg?'Фон · 212 × 520':'Демо · тестовые значения';el('info').textContent=bg?'Время добавит сам браслет. Фон статичный, без показаний датчика.':'Выше показано демо Android. Кнопка «Сводка» отправляет разовое уведомление с показателями через Mi Fitness, если настроена пересылка.';el('mode').textContent=bg?'К демо':'Выбрать фон';el('save').style.display=bg?'inline-block':'none';el('save').href='Band-'+n+'.png'}
 el('mode').onclick=()=>{bg=!bg;n=0;render()};render()
 </script></html>

@@ -1,10 +1,12 @@
-# Выдох · Android 0.3
+# Выдох · Android 0.4
 
-[**Скачать подписанный APK**](https://raw.githubusercontent.com/Viktorianskiy/vydoh/main/Vydoh-3.apk) · Android 8+  ·  [Задать вопрос](https://github.com/Viktorianskiy/vydoh/issues)
+[**Скачать подписанный APK**](https://raw.githubusercontent.com/Viktorianskiy/vydoh/main/Vydoh-4.apk) · Android 8+  ·  [Задать вопрос](https://github.com/Viktorianskiy/vydoh/issues)
 
 Выдох напоминает о паузах и показывает, как часто за день надолго повышался индекс напряжения. История хранится на телефоне. Без регистрации и рекламы.
 
 <img src="screen.png" width="245" alt="Демо на тестовых данных">
+
+[HUD и фоны для Smart Band 11](https://viktorianskiy.github.io/vydoh/hud.html) · Живой экран работает на телефоне. Для браслета доступны статичные фоны и разовые уведомления через Mi Fitness.
 
 ## Первый сеанс
 
@@ -20,6 +22,6 @@
 
 Начиная с 0.2, проверка выполняется при открытии вне сеанса раз в сутки. Автоустановку можно включить в настройках. Android может запросить подтверждение. Версию 0.1 обнови вручную.
 
-SHA-256 · `7dc767d3e8ec341c4d22d259ae32edb74f68103a1f95c3eab492ff5462d01221`
+SHA-256 · `e024f99d45452f79fc0d62913cec9705222a7c71d3919becb05856793e39992e`
 
 [Политика конфиденциальности](privacy.md) · [Пользовательское соглашение](terms.md)

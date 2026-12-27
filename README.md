@@ -1,12 +1,14 @@
-# Выдох · Android 0.6
+# Выдох · Android 0.7
 
-[**Скачать подписанный APK**](https://raw.githubusercontent.com/Viktorianskiy/vydoh/main/Vydoh-6.apk) · Android 8+  ·  [Задать вопрос](https://github.com/Viktorianskiy/vydoh/issues)
+[**Скачать подписанный APK**](https://raw.githubusercontent.com/Viktorianskiy/vydoh/main/Vydoh-7.apk) · Android 8+  ·  [Задать вопрос](https://github.com/Viktorianskiy/vydoh/issues)
 
 Выдох напоминает о паузах и показывает, как часто за день надолго повышался индекс напряжения. История хранится на телефоне. Без регистрации и рекламы.
 
 <img src="screen.png" width="245" alt="Демо на тестовых данных">
 
-[HUD и фоны для Smart Band 11](https://viktorianskiy.github.io/vydoh/hud.html) · Экспериментальный [циферблат Pulse](Pulse.md) встроен в APK. Открой HUD → «Установить Pulse на браслет». Он считает индекс отдельно от телефона. Прямая установка в 0.6 требует Bluetooth SPP v2 и личный AuthKey браслета. На реальном устройстве пока не проверена.
+[HUD и фоны для Smart Band 11](https://viktorianskiy.github.io/vydoh/hud.html) · Экспериментальный [циферблат Pulse](Pulse.md) встроен в APK. Открой HUD → «Установить Pulse на браслет». Он считает индекс отдельно от телефона. Прямая установка требует Bluetooth SPP v2 и личный AuthKey браслета. На реальном устройстве пока не проверена.
+
+С 0.7 в HUD → Тема доступна «Витя» с шуточными подписями (с матом).
 
 ## Первый сеанс
 
@@ -22,6 +24,6 @@
 
 Начиная с 0.2, проверка выполняется при открытии вне сеанса раз в сутки. Автоустановку можно включить в настройках. Android может запросить подтверждение. Версию 0.1 обнови вручную.
 
-SHA-256 · `1f80c6acfa9bd21f8f8489f6566b58a0e8f006941d4fcfda09b88839cc12677f`
+SHA-256 · `7ea49fe99a35884c8da59d361d1af700be1be19528ad92a303d1dfadff64d998`
 
 [Политика конфиденциальности](privacy.md) · [Пользовательское соглашение](terms.md)

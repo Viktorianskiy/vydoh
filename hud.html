@@ -2,13 +2,41 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101117;color:#f5f6f9;font:16px/1.5 system-ui,sans-serif}main{display:flex;align-items:center;justify-content:center;gap:8vw;max-width:980px;margin:auto;padding:6vh 5vw;min-height:100svh}aside{max-width:410px}p{color:#bdc1cc}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.05em;line-height:1.04;margin:22px 0}a{color:#cbf893}button,.cta{border:0;cursor:pointer;background:#262834;color:#eee;font:inherit;padding:12px 16px;margin:4px 2px;border-radius:28px;text-decoration:none;display:inline-block}button[aria-pressed=true],.cta{background:#cbf893;color:#111419}figure{margin:0;text-align:center;min-width:220px}img{display:block;width:auto;height:min(60vh,520px);border:6px solid #494b58;border-radius:999px;margin:auto;box-shadow:0 0 0 2px #91969d,0 24px 80px #000}figcaption{margin-top:20px;color:#b7adff;font-size:13px}summary{cursor:pointer;color:#cbf893}details{margin:15px 0}@media(max-width:670px){main{flex-direction:column;padding:24px 18px;gap:18px}img{height:39vh}h1{margin:12px 0}button{padding:9px 12px;font-size:14px}p{margin:12px 0}}
 </style>
-<main><figure><img id="screen" src="HUD-0.png" alt="Пример экрана «Выдох»"><figcaption id="caption">Демо · тестовые значения</figcaption></figure>
+<main><figure><img id="screen" src="wrist.png" alt="Пример экрана «Выдох»"><figcaption id="caption">Pulse · условные значения</figcaption></figure>
 <aside><a href="index.html">← Выдох</a><h1>Циферблаты для<br>Smart Band 11</h1>
-<a class="cta" href="Vydoh-Pulse.face" download>Скачать Pulse · .face</a><p>В «Выдохе» 0.7 можно попробовать прямую установку через раздел «Циферблаты» с AuthKey и SPP v2. На браслете Pulse считает свой индекс по пульсу. Синхронизации с APK нет. Версия для тестирования.</p><a href="https://github.com/Viktorianskiy/vydoh/blob/main/Pulse.md">Установка и калибровка</a><div id="choices"></div><p id="info"></p><button id="mode"></button><a id="save" class="cta" download>Скачать PNG</a>
+<p>В «Выдохе» 0.14.0 открой <strong>«Экран браслета»</strong>, выбери Pulse или «Витя» и нажми «Установить на браслет». Циферблат берёт пульс с самого браслета. «Последний» означает, что время замера неизвестно.</p>
+<a href="https://github.com/Viktorianskiy/vydoh/blob/main/Pulse.md">Установка и калибровка</a>
+<div id="choices" style="margin-top:16px"></div><p id="info" aria-live="polite"></p>
+<button id="mode"></button><a id="save" class="cta" download>Скачать</a>
 <details><summary>Как поставить фон на браслет</summary><p>Сохрани PNG. В Mi Fitness открой «Устройство» → управление циферблатами → «Все» → пользовательские. Выбери фотоциферблат с часами сверху, добавь картинку и синхронизируй.</p></details></aside></main>
 <script>
-let bg=false,n=0;const el=id=>document.getElementById(id);
-function render(){el('choices').replaceChildren();(bg?['Лайм','Сирень','Коралл']:['Спокойно','Повышено','Пауза']).forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',i===n);b.onclick=()=>{n=i;render()};el('choices').append(b)});
-el('screen').src=(bg?'Band-':'HUD-')+n+'.png';el('caption').textContent=bg?'Фон · 212 × 520':'Демо · тестовые значения';el('info').textContent=bg?'Время добавит сам браслет. Фон статичный, без показаний датчика.':'Выше показано демо Android. Кнопка «Сводка» отправляет разовое уведомление с показателями через Mi Fitness, если настроена пересылка.';el('mode').textContent=bg?'К демо':'Выбрать фон';el('save').style.display=bg?'inline-block':'none';el('save').href='Band-'+n+'.png'}
-el('mode').onclick=()=>{bg=!bg;n=0;render()};render()
+const el=id=>document.getElementById(id);
+const modes=[
+  {label:'Циферблаты',items:['Pulse','Витя'],images:['wrist.png','vitya.png'],files:['Vydoh-Pulse.face','Vydoh-Vitya.face'],notes:['Pulse даёт спокойные подсказки. Цвет кольца зависит от индекса.','«Витя» шутит при росте пульса. В одной из подписей есть мат.']},
+  {label:'Фоны',items:['Лайм','Сирень','Коралл'],images:['Band-0.png','Band-1.png','Band-2.png'],note:'Фон статичный. Время добавит сам браслет.'},
+  {label:'Демо',items:['Спокойно','Повышено','Пауза'],images:['HUD-0.png','HUD-1.png','HUD-2.png'],note:'Архивные примеры подсказок с условными значениями.'}
+];
+let mode=0;
+function select(i){
+  const m=modes[mode];
+  [...el('choices').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  el('screen').src=m.images[i];
+  el('screen').alt=m.label+' · '+m.items[i];
+  el('caption').textContent=m.items[i]+(mode===1?' · 212 × 520':' · условные значения');
+  el('info').textContent=m.note||m.notes[i];
+  el('mode').textContent=modes[(mode+1)%modes.length].label+' →';
+  el('save').style.display=mode===2?'none':'inline-block';
+  el('save').href=mode===0?m.files[i]:m.images[i];
+  el('save').textContent=mode===0?'Скачать .face':'Скачать PNG';
+}
+function render(){
+  el('choices').replaceChildren();
+  modes[mode].items.forEach((name,i)=>{
+    const b=document.createElement('button');
+    b.textContent=name;b.onclick=()=>select(i);el('choices').append(b);
+  });
+  select(0);
+}
+el('mode').onclick=()=>{mode=(mode+1)%modes.length;render()};
+render();
 </script></html>
